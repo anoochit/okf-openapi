@@ -118,15 +118,16 @@ These four principles make the OpenAPI 3.1.0 service immediately legible and rel
 
 # Connecting OKF v0.2 to OpenAPI 3.1.0
 
-<div class="mt-4">
+<div class="mt-4"><center>
 
-```mermaid
+```mermaid {scale: 0.8}
+%%{init: {'theme': 'base', 'themeVariables': { 'background': 'transparent', 'primaryColor': '#eff6ff', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#64748b', 'secondaryColor': '#f0fdfa', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#f8fafc', 'fontFamily': 'Inter, sans-serif' }}}%%
 flowchart LR
-  SPEC["OpenAPI 3.1.0 Spec<br/>(Book &amp; Sales Data API)"] --> OKF["bundle/<br/>(OKF v0.2 Bundle)"]
+  SPEC["OpenAPI Spec<br/>(Book & Sales Data API)"] --> OKF["bundle/<br/>(OKF Bundle)"]
   OKF --> AGENT["AI Agents<br/>(Routing + Schemas + KPIs)"]
   OKF --> REP["bundle/reports/<br/>(OKF type: report)"]
 ```
-
+</center>
 </div>
 
 <div class="grid grid-cols-3 gap-4 mt-5">
