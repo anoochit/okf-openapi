@@ -12,10 +12,10 @@ tags: [books, sales, analytics, openapi]
 Use this OKF bundle to inspect catalog metadata, query monthly transactions, and read pre-computed sales summaries from the **Book and Sales Data API** (`v0.1.0`, OpenAPI `3.1.0`).
 
 ## Routing Guide
-* **Endpoints & Parameters:** [Book and Sales API](apis/book-sales-api.md)
-* **Book Catalog (`BookBase`):** [Books Dataset](datasets/books.md)
-* **Monthly Transactions (`SaleDetailBase`):** [Sales Transactions Dataset](datasets/sales.md)
-* **Aggregations & Trends:** [Sales Summaries & Metrics](metrics/sales-summaries.md)
+* **APIs ([Index](apis/index.md)):** [Book and Sales API](apis/book-sales-api.md) — Endpoints, query parameters, and response schemas.
+* **Datasets ([Index](datasets/index.md)):** [Books Dataset](datasets/books.md) (`BookBase`), [Sales Transactions Dataset](datasets/sales.md) (`SaleDetailBase`).
+* **Metrics ([Index](metrics/index.md)):** [Sales Summaries & Metrics](metrics/sales-summaries.md) — Aggregations, KPIs, and trends.
+* **Reports ([Index](reports/index.md)):** Pre-generated monthly, annual, and campaign sales reports (2022–2026).
 
 ## Quick Rules for Agents
 1. Prefer `/summary/*` endpoints for totals, rankings, growth rates, and currency/payment breakdowns before pulling raw `/sales` rows.
