@@ -3,16 +3,19 @@
 ## CLI Reference (`scripts/generate_okf_monthly_report.py`)
 
 ```text
-python scripts/generate_okf_monthly_report.py --base-url BASE_URL [--year YEAR] [--month {1..12}] [--all] [--out-dir OUT_DIR]
+python scripts/generate_okf_monthly_report.py --base-url BASE_URL [--cadence {monthly,quarterly,annual}] [--format {markdown,json,both}] [--year YEAR] [--month {1..12}] [--quarter {1..4}] [--all] [--out-dir OUT_DIR]
 ```
 
 | Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--base-url` | Yes | — | Base URL of the Book and Sales Data API (e.g., `http://localhost:8000`). |
+| `--cadence` | No | `monthly` | Snapshot cadence: `monthly`, `quarterly`, or `annual`. |
+| `--format` | No | `markdown` | Output format: `markdown` (OKF `type: report`), `json` (raw JSON backup), or `both`. |
 | `--year` | Conditional | `None` | Sale year (e.g., `2026`). Required unless `--all` is set. |
-| `--month` | Conditional | `None` | Sale month (`1`–`12`). Required unless `--all` is set. |
-| `--all` | No | `False` | Discover all `(Sale_Year, Sale_Month)` pairs from `GET /summary/growth` and generate a report for each. |
-| `--out-dir` | No | `bundle/reports` | Output directory for generated `YYYY-MM-sales-summary.md` files. |
+| `--month` | Conditional | `None` | Sale month (`1`–`12`). Required for `monthly` cadence unless `--all` is set. |
+| `--quarter` | Conditional | `None` | Sale quarter (`1`–`4`). Required for `quarterly` cadence unless `--all` is set. |
+| `--all` | No | `False` | Discover all periods from `GET /summary/growth` and generate snapshots for each (`monthly`, `quarterly`, or `annual`). |
+| `--out-dir` | No | `bundle/reports` | Output directory for generated `YYYY-MM-sales-summary.*`, `YYYY-QN-sales-summary.*`, or `YYYY-sales-summary.*` files. |
 
 ### API Endpoints Queried per Report
 - `GET /sales?year=YYYY&month=M`

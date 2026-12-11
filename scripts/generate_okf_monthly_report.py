@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 from typing import Any
 
@@ -44,20 +45,49 @@ def find_period_record(
     return None
 
 
-def build_okf_report(
+def period_months(cadence: str, year: int, month: int | None = None, quarter: int | None = None) -> list[int]:
+    """Return the list of 1-based months covered by the requested cadence."""
+    if cadence == "monthly":
+        if month is None:
+            raise ValueError("month is required for monthly cadence")
+        return [month]
+    if cadence == "quarterly":
+        if quarter is None:
+            raise ValueError("quarter is required for quarterly cadence")
+        start = (quarter - 1) * 3 + 1
+        return [start, start + 1, start + 2]
+    if cadence == "annual":
+        return list(range(1, 13))
+    raise ValueError(f"Unsupported cadence: {cadence}")
+
+
+def period_label_for(cadence: str, year: int, month: int | None = None, quarter: int | None = None) -> str:
+    """Return the canonical period label (YYYY-MM, YYYY-QN, or YYYY)."""
+    if cadence == "monthly":
+        return f"{year:04d}-{month:02d}"
+    if cadence == "quarterly":
+        return f"{year:04d}-Q{quarter}"
+    return f"{year:04d}"
+
+
+def fetch_snapshot_data(
     base_url: str,
+    cadence: str,
     year: int,
-    month: int,
+    month: int | None = None,
+    quarter: int | None = None,
     timeout: float = 30.0,
-) -> str:
-    """Query the Book and Sales Data API and build an OKF monthly report."""
+) -> dict[str, Any]:
+    """Query the Book and Sales Data API for the requested cadence and return raw + aggregated data."""
+    months = period_months(cadence, year, month=month, quarter=quarter)
+    month_set = set(months)
     headers = {"Accept": "application/json"}
     with httpx.Client(
         base_url=base_url.rstrip("/"), headers=headers, timeout=timeout
     ) as client:
-        sales: list[dict[str, Any]] = fetch_json(
-            client, "/sales", params={"year": year, "month": month}
-        )
+        sales: list[dict[str, Any]] = []
+        for m in months:
+            sales.extend(fetch_json(client, "/sales", params={"year": year, "month": m}))
         book_author_rows: list[dict[str, Any]] = fetch_json(
             client, "/summary/book_author"
         )
@@ -67,18 +97,62 @@ def build_okf_report(
         )
         yoy_rows: list[dict[str, Any]] = fetch_json(client, "/summary/year_over_year")
 
-    mom = find_period_record(mom_rows, year, month) or {}
-    yoy = find_period_record(yoy_rows, year, month) or {}
-
-    month_books = [
-        r for r in book_author_rows if r.get("Sale_Year") == year and r.get("Sale_Month") == month
+    period_books = [
+        r for r in book_author_rows if r.get("Sale_Year") == year and r.get("Sale_Month") in month_set
     ]
-    month_books.sort(key=lambda r: r.get("Total_Revenue_THB") or 0.0, reverse=True)
-
-    month_authors = [
-        r for r in author_rows if r.get("Sale_Year") == year and r.get("Sale_Month") == month
+    period_authors = [
+        r for r in author_rows if r.get("Sale_Year") == year and r.get("Sale_Month") in month_set
     ]
-    month_authors.sort(key=lambda r: r.get("Total_Revenue_THB") or 0.0, reverse=True)
+    period_mom = [
+        r for r in mom_rows if r.get("Sale_Year") == year and r.get("Sale_Month") in month_set
+    ]
+    period_yoy = [
+        r for r in yoy_rows if r.get("Sale_Year") == year and r.get("Sale_Month") in month_set
+    ]
+
+    return {
+        "metadata": {
+            "cadence": cadence,
+            "period": period_label_for(cadence, year, month=month, quarter=quarter),
+            "year": year,
+            "month": month,
+            "quarter": quarter,
+            "months": months,
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "base_url": base_url.rstrip("/"),
+        },
+        "sales": sales,
+        "summaries": {
+            "book_author": period_books,
+            "author": period_authors,
+            "monthly_growth_rate": period_mom,
+            "year_over_year": period_yoy,
+        },
+    }
+
+
+def build_okf_report_from_data(data: dict[str, Any]) -> str:
+    """Render an OKF type: report Markdown document from fetched snapshot data."""
+    meta = data["metadata"]
+    cadence: str = meta["cadence"]
+    period_label: str = meta["period"]
+    generated_at: str = meta["generated_at"]
+    sales: list[dict[str, Any]] = data["sales"]
+    summaries = data["summaries"]
+
+    mom = summaries["monthly_growth_rate"][0] if len(summaries["monthly_growth_rate"]) == 1 else {}
+    yoy = summaries["year_over_year"][0] if len(summaries["year_over_year"]) == 1 else {}
+
+    month_books = sorted(
+        summaries["book_author"],
+        key=lambda r: r.get("Total_Revenue_THB") or 0.0,
+        reverse=True,
+    )
+    month_authors = sorted(
+        summaries["author"],
+        key=lambda r: r.get("Total_Revenue_THB") or 0.0,
+        reverse=True,
+    )
 
     total_transactions = len(sales)
     total_units = sum(int(s.get("Quantity") or 0) for s in sales)
@@ -112,21 +186,29 @@ def build_okf_report(
         sales, key=lambda s: float(s.get("Actual_Revenue_THB") or 0.0), reverse=True
     )[:10]
 
-    period_label = f"{year:04d}-{month:02d}"
-    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cadence_title = cadence.capitalize()
+    year = meta["year"]
+    month = meta.get("month")
+    quarter = meta.get("quarter")
 
     lines: list[str] = [
         "---",
         "type: report",
-        f"title: Monthly Sales Summary ({period_label})",
+        f"cadence: {cadence}",
+        f"title: {cadence_title} Sales Summary ({period_label})",
         f"year: {year}",
-        f"month: {month}",
+    ]
+    if month is not None:
+        lines.append(f"month: {month}")
+    if quarter is not None:
+        lines.append(f"quarter: {quarter}")
+    lines.extend([
         f"period: {period_label}",
         "source_api: Book and Sales Data API (0.1.0)",
         f"generated_at: {generated_at}",
         "---",
         "",
-        f"# Monthly Sales Report — {period_label}",
+        f"# {cadence_title} Sales Report — {period_label}",
         "",
         "## Headline KPIs",
         "| Metric | Value | Notes |",
@@ -141,7 +223,7 @@ def build_okf_report(
         "## Performance by Book & Author",
         "| Book Title | Author | Units Sold | Revenue (THB) |",
         "| :--- | :--- | ---: | ---: |",
-    ]
+    ])
 
     if month_books:
         for row in month_books:
@@ -256,48 +338,104 @@ def discover_periods(base_url: str, timeout: float = 30.0) -> list[tuple[int, in
     return periods
 
 
+def build_okf_report(
+    base_url: str,
+    year: int,
+    month: int,
+    timeout: float = 30.0,
+) -> str:
+    """Query the Book and Sales Data API and build an OKF monthly report."""
+    data = fetch_snapshot_data(
+        base_url=base_url, cadence="monthly", year=year, month=month, timeout=timeout
+    )
+    return build_okf_report_from_data(data)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Query Book and Sales Data API and save an OKF monthly Markdown report."
+        description="Query Book and Sales Data API and save OKF reports or raw JSON backups."
     )
     parser.add_argument(
         "--base-url", required=True, help="Base URL of the API (e.g., http://localhost:8000)"
     )
+    parser.add_argument(
+        "--cadence",
+        choices=["monthly", "quarterly", "annual"],
+        default="monthly",
+        help="Snapshot cadence (default: monthly)",
+    )
+    parser.add_argument(
+        "--format",
+        choices=["markdown", "json", "both"],
+        default="markdown",
+        help="Output format: OKF Markdown report, raw JSON backup, or both (default: markdown)",
+    )
     parser.add_argument("--year", type=int, help="Sale year (e.g., 2026)")
     parser.add_argument(
-        "--month", type=int, choices=range(1, 13), help="Sale month (1-12)"
+        "--month", type=int, choices=range(1, 13), help="Sale month (1-12, for monthly cadence)"
+    )
+    parser.add_argument(
+        "--quarter", type=int, choices=range(1, 5), help="Sale quarter (1-4, for quarterly cadence)"
     )
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Generate reports for all (year, month) periods returned by GET /summary/growth",
+        help="Generate snapshots for all periods returned by GET /summary/growth",
     )
     parser.add_argument(
         "--out-dir",
         type=Path,
         default=Path("bundle/reports"),
-        help="Output directory for OKF report Markdown files",
+        help="Output directory for generated snapshots",
     )
     args = parser.parse_args()
 
+    targets: list[tuple[int, int | None, int | None]] = []
     if args.all:
         periods = discover_periods(args.base_url)
         if not periods:
             print("No periods found from GET /summary/growth")
             return
-    elif args.year is not None and args.month is not None:
-        periods = [(args.year, args.month)]
+        if args.cadence == "monthly":
+            targets = [(y, m, None) for y, m in periods]
+        elif args.cadence == "quarterly":
+            quarters = sorted({(y, (m - 1) // 3 + 1) for y, m in periods})
+            targets = [(y, None, q) for y, q in quarters]
+        else:
+            years = sorted({y for y, _ in periods})
+            targets = [(y, None, None) for y in years]
+    elif args.cadence == "monthly":
+        if args.year is None or args.month is None:
+            parser.error("monthly cadence requires --all or both --year and --month")
+        targets = [(args.year, args.month, None)]
+    elif args.cadence == "quarterly":
+        if args.year is None or args.quarter is None:
+            parser.error("quarterly cadence requires --all or both --year and --quarter")
+        targets = [(args.year, None, args.quarter)]
     else:
-        parser.error("Provide either --all or both --year and --month")
+        if args.year is None:
+            parser.error("annual cadence requires --all or --year")
+        targets = [(args.year, None, None)]
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    for year, month in periods:
-        markdown = build_okf_report(
-            base_url=args.base_url, year=year, month=month
+    for year, month, quarter in targets:
+        data = fetch_snapshot_data(
+            base_url=args.base_url,
+            cadence=args.cadence,
+            year=year,
+            month=month,
+            quarter=quarter,
         )
-        out_file = args.out_dir / f"{year:04d}-{month:02d}-sales-summary.md"
-        out_file.write_text(markdown, encoding="utf-8")
-        print(f"Wrote OKF report to {out_file}")
+        label = data["metadata"]["period"]
+        if args.format in ("markdown", "both"):
+            markdown = build_okf_report_from_data(data)
+            md_file = args.out_dir / f"{label}-sales-summary.md"
+            md_file.write_text(markdown, encoding="utf-8")
+            print(f"Wrote OKF report to {md_file}")
+        if args.format in ("json", "both"):
+            json_file = args.out_dir / f"{label}-sales-summary.json"
+            json_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            print(f"Wrote raw JSON backup to {json_file}")
 
 
 if __name__ == "__main__":

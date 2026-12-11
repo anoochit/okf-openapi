@@ -27,3 +27,23 @@ Use `--out-dir` to override the default `bundle/reports` output path:
 ```bash
 python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --year 2026 --month 12 --out-dir ./custom-reports
 ```
+
+## Generate Quarterly or Annual Rollups
+
+Use `--cadence quarterly` (with `--quarter 1`–`4`) or `--cadence annual`:
+
+```bash
+# Quarterly OKF Markdown rollup (writes bundle/reports/2026-Q4-sales-summary.md)
+python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --cadence quarterly --year 2026 --quarter 4
+
+# Annual rollup for all discovered years
+python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --cadence annual --all
+```
+
+## Export Raw JSON Backups
+
+Use `--format json` (or `--format both`) to save raw API payloads and metadata alongside or instead of Markdown:
+
+```bash
+python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --cadence annual --year 2026 --format json
+```

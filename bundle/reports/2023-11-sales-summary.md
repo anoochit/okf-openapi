@@ -1,11 +1,12 @@
 ---
 type: report
+cadence: monthly
 title: Monthly Sales Summary (2023-11)
 year: 2023
 month: 11
 period: 2023-11
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:31:55Z
+generated_at: 2026-12-11T07:53:28Z
 ---
 
 # Monthly Sales Report — 2023-11

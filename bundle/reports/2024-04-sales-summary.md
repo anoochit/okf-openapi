@@ -1,11 +1,12 @@
 ---
 type: report
+cadence: monthly
 title: Monthly Sales Summary (2024-04)
 year: 2024
 month: 4
 period: 2024-04
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:32:05Z
+generated_at: 2026-12-11T07:53:37Z
 ---
 
 # Monthly Sales Report — 2024-04

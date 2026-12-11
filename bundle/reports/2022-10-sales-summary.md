@@ -1,11 +1,12 @@
 ---
 type: report
+cadence: monthly
 title: Monthly Sales Summary (2022-10)
 year: 2022
 month: 10
 period: 2022-10
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:31:26Z
+generated_at: 2026-12-11T07:53:00Z
 ---
 
 # Monthly Sales Report — 2022-10

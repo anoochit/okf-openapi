@@ -1,2 +1,3 @@
 slide/node_modules/
-dist/
+slide/dist/
+scripts\__pycache__

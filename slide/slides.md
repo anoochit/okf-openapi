@@ -168,7 +168,7 @@ bundle/
 │   └── sales.md             # SaleDetailBase transaction schema
 ├── metrics/
 │   └── sales-summaries.md   # Summary endpoints & KPI rules
-└── reports/                 # YYYY-MM-sales-summary.md
+└── reports/                 # YYYY-MM / YYYY-QN / YYYY-sales-summary.{md,json}
 ```
 
   </div>
@@ -183,7 +183,7 @@ bundle/
     </div>
     <div v-click class="pdf-card-blue">
       <h3 class="!m-0 text-accent-blue"><code>metrics/</code> &amp; <code>reports/</code></h3>
-      <p class="!m-0 !text-[0.84rem] mt-1">Defines summary KPIs and stores <code>type: report</code> snapshots.</p>
+      <p class="!m-0 !text-[0.84rem] mt-1">Defines summary KPIs and stores <code>type: report</code> snapshots (monthly, quarterly, annual; Markdown &amp; JSON).</p>
     </div>
   </div>
 </div>
