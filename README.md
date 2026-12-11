@@ -25,7 +25,7 @@ It teaches AI agents how to discover, query, and interpret book catalog, sales t
 │   ├── reference/
 │   └── explanation/
 └── scripts/
-    └── generate_okf_monthly_report.py
+    └── generate_okf_report.py
 ```
 
 ## Quick Start
@@ -36,11 +36,11 @@ It teaches AI agents how to discover, query, and interpret book catalog, sales t
    ```
 2. Generate a single monthly OKF report:
    ```bash
-   python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --year 2026 --month 12
+   python scripts/generate_okf_report.py --base-url http://localhost:8000 --year 2026 --month 12
    ```
 3. Or generate reports for all available periods:
    ```bash
-   python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --all
+   python scripts/generate_okf_report.py --base-url http://localhost:8000 --all
    ```
 
 ## Documentation

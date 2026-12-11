@@ -1,13 +1,13 @@
 # How to Generate Monthly OKF Reports
 
-Use [generate_okf_monthly_report.py](../../scripts/generate_okf_monthly_report.py) to export live API data into OKF `type: report` Markdown files.
+Use [generate_okf_report.py](../../scripts/generate_okf_report.py) to export live API data into OKF `type: report` Markdown files.
 
 ## Generate a Single Month
 
 Pass `--year` and `--month` (`1`–`12`):
 
 ```bash
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --year 2026 --month 11
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --year 2026 --month 11
 ```
 
 This writes `bundle/reports/2026-11-sales-summary.md`.
@@ -17,7 +17,7 @@ This writes `bundle/reports/2026-11-sales-summary.md`.
 Pass `--all` to query `GET /summary/growth`, discover every `(Sale_Year, Sale_Month)` pair, and generate a report for each period:
 
 ```bash
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --all
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --all
 ```
 
 ## Write Reports to a Custom Directory
@@ -25,7 +25,7 @@ python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 -
 Use `--out-dir` to override the default `bundle/reports` output path:
 
 ```bash
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --year 2026 --month 12 --out-dir ./custom-reports
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --year 2026 --month 12 --out-dir ./custom-reports
 ```
 
 ## Generate Quarterly or Annual Rollups
@@ -34,10 +34,10 @@ Use `--cadence quarterly` (with `--quarter 1`–`4`) or `--cadence annual`:
 
 ```bash
 # Quarterly OKF Markdown rollup (writes bundle/reports/2026-Q4-sales-summary.md)
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --cadence quarterly --year 2026 --quarter 4
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --cadence quarterly --year 2026 --quarter 4
 
 # Annual rollup for all discovered years
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --cadence annual --all
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --cadence annual --all
 ```
 
 ## Export Raw JSON Backups
@@ -45,5 +45,5 @@ python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 -
 Use `--format json` (or `--format both`) to save raw API payloads and metadata alongside or instead of Markdown:
 
 ```bash
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --cadence annual --year 2026 --format json
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --cadence annual --year 2026 --format json
 ```

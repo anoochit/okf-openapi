@@ -20,7 +20,7 @@ Start at [bundle/index.md](../../bundle/index.md). Notice how it uses YAML front
 Run the report generator for a single month (e.g., December 2026):
 
 ```bash
-python scripts/generate_okf_monthly_report.py --base-url http://localhost:8000 --year 2026 --month 12
+python scripts/generate_okf_report.py --base-url http://localhost:8000 --year 2026 --month 12
 ```
 
 You should see:

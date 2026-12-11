@@ -1,9 +1,9 @@
 # CLI & OKF Bundle Reference
 
-## CLI Reference (`scripts/generate_okf_monthly_report.py`)
+## CLI Reference (`scripts/generate_okf_report.py`)
 
 ```text
-python scripts/generate_okf_monthly_report.py --base-url BASE_URL [--cadence {monthly,quarterly,annual}] [--format {markdown,json,both}] [--year YEAR] [--month {1..12}] [--quarter {1..4}] [--all] [--out-dir OUT_DIR]
+python scripts/generate_okf_report.py --base-url BASE_URL [--cadence {monthly,quarterly,annual}] [--format {markdown,json,both}] [--year YEAR] [--month {1..12}] [--quarter {1..4}] [--all] [--out-dir OUT_DIR]
 ```
 
 | Flag | Required | Default | Description |
