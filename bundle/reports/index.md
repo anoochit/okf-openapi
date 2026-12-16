@@ -11,6 +11,7 @@ Pre-generated sales summary snapshots and special reports.
 
 ## Special Reports
 * [2026 Discount Campaign Tiers](2026-discount-campaign-tiers.md)
+* [2026-12 Revenue Summary & Boost Suggestions](2026-12-boost-suggestions.md)
 
 ## Annual Summaries
 * [2026 Sales Summary](2026-sales-summary.md)
