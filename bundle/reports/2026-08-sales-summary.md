@@ -6,7 +6,7 @@ year: 2026
 month: 8
 period: 2026-08
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:35Z
+generated_at: 2026-12-17T04:34:48Z
 ---
 
 # Monthly Sales Report — 2026-08
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:35Z
 | MoM Growth | +3.03% | Prev. month THB: 6,108.69 |
 | YoY Growth | -7.23% | Prev. year THB: 6,784.38 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | Antigravity 2.0 วิถีใหม่ของการพัฒนาซอฟต์แวร์ด้วยเอไอเอเจนต์ | แองเจล่า เหงียน | 5 | 737.56 |

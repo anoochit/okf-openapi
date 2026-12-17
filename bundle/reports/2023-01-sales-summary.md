@@ -6,7 +6,7 @@ year: 2023
 month: 1
 period: 2023-01
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:53:07Z
+generated_at: 2026-12-17T04:33:20Z
 ---
 
 # Monthly Sales Report — 2023-01
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:53:07Z
 | MoM Growth | -7.40% | Prev. month THB: 2,364.27 |
 | YoY Growth | N/A | Prev. year THB: N/A |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด FlutterFire | อนุชิต ชโลธร | 3 | 774.14 |

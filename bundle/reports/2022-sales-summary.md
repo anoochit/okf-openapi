@@ -5,7 +5,7 @@ title: Annual Sales Summary (2022)
 year: 2022
 period: 2022
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:57:31Z
+generated_at: 2026-12-17T04:35:03Z
 ---
 
 # Annual Sales Report — 2022
@@ -20,25 +20,17 @@ generated_at: 2026-12-11T07:57:31Z
 | MoM Growth | N/A | Prev. month THB: N/A |
 | YoY Growth | N/A | Prev. year THB: N/A |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
-| สูตรลัด Flutter | อนุชิต ชโลธร | 6 | 1,526.10 |
+| สูตรลัด Flutter | อนุชิต ชโลธร | 15 | 3,804.07 |
+| สูตรลัด GetX | อนุชิต ชโลธร | 8 | 1,898.15 |
 | สูตรลัด FlutterFire | อนุชิต ชโลธร | 5 | 1,356.26 |
-| สูตรลัด Flutter | อนุชิต ชโลธร | 4 | 1,045.63 |
-| สูตรลัด Flutter | อนุชิต ชโลธร | 4 | 970.93 |
-| สูตรลัด GetX | อนุชิต ชโลธร | 4 | 916.40 |
-| สูตรลัด GetX | อนุชิต ชโลธร | 3 | 746.60 |
-| สูตรลัด Flutter | อนุชิต ชโลธร | 1 | 261.41 |
-| สูตรลัด GetX | อนุชิต ชโลธร | 1 | 235.14 |
 
 ## Performance by Author
 | Author | Units Sold | Revenue (THB) |
 | :--- | ---: | ---: |
-| อนุชิต ชโลธร | 9 | 2,364.27 |
-| อนุชิต ชโลธร | 8 | 1,887.34 |
-| อนุชิต ชโลธร | 6 | 1,526.10 |
-| อนุชิต ชโลธร | 5 | 1,280.77 |
+| อนุชิต ชโลธร | 28 | 7,058.48 |
 
 ## Breakdown by Currency
 | Currency | Transactions | Units Sold | Est. Original Revenue | Actual Revenue (THB) |

@@ -6,7 +6,7 @@ year: 2026
 month: 3
 period: 2026-03
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:24Z
+generated_at: 2026-12-17T04:34:36Z
 ---
 
 # Monthly Sales Report — 2026-03
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:24Z
 | MoM Growth | +106.09% | Prev. month THB: 7,497.47 |
 | YoY Growth | +960.15% | Prev. year THB: 1,457.48 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด FastAPI : สร้าง API ประสิทธิภาพสูงด้วย Python และ FastAPI | แองเจล่า เหงียน | 6 | 1,160.14 |

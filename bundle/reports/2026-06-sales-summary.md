@@ -6,7 +6,7 @@ year: 2026
 month: 6
 period: 2026-06
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:31Z
+generated_at: 2026-12-17T04:34:43Z
 ---
 
 # Monthly Sales Report — 2026-06
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:31Z
 | MoM Growth | -22.97% | Prev. month THB: 16,733.73 |
 | YoY Growth | +57.59% | Prev. year THB: 8,179.78 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | AI-Native Software Engineer : วิศวกรซอฟต์แวร์ในโลกที่ AI เขียนโค้ดแทนคุณได้ | ลาเวนเดียร์ | 8 | 1,465.87 |

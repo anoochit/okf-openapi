@@ -6,7 +6,7 @@ year: 2023
 month: 11
 period: 2023-11
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:53:28Z
+generated_at: 2026-12-17T04:33:41Z
 ---
 
 # Monthly Sales Report — 2023-11
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:53:28Z
 | MoM Growth | +254.84% | Prev. month THB: 1,988.19 |
 | YoY Growth | +273.80% | Prev. year THB: 1,887.34 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด Dart 3 | อนุชิต ชโลธร | 6 | 1,245.92 |

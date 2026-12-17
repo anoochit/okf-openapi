@@ -14,6 +14,10 @@ tags: [dataset, books, catalog]
 
 Catalog of books sorted by `Book_Title` ascending on `GET /books`.
 
+## Query Parameters
+* `limit` (integer `1-10000`, optional): Max rows to return; omit for all rows.
+* `offset` (integer `>=0`, default `0`): Rows to skip. Page with `limit`/`offset` until a short page is returned before treating results as complete.
+
 ## Fields
 | Field | Type | Nullable | Notes |
 | :--- | :--- | :--- | :--- |

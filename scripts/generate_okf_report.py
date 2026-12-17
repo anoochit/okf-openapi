@@ -82,16 +82,23 @@ def fetch_snapshot_data(
     months = period_months(cadence, year, month=month, quarter=quarter)
     month_set = set(months)
     headers = {"Accept": "application/json"}
+    summary_params: dict[str, Any] = {"year": year}
+    if cadence == "monthly":
+        summary_params["month"] = month
     with httpx.Client(
         base_url=base_url.rstrip("/"), headers=headers, timeout=timeout
     ) as client:
-        sales: list[dict[str, Any]] = []
-        for m in months:
-            sales.extend(fetch_json(client, "/sales", params={"year": year, "month": m}))
-        book_author_rows: list[dict[str, Any]] = fetch_json(
-            client, "/summary/book_author"
+        sales: list[dict[str, Any]] = fetch_json(
+            client, "/sales", params={"year": year}
         )
-        author_rows: list[dict[str, Any]] = fetch_json(client, "/summary/author")
+        if cadence != "annual":
+            sales = [s for s in sales if s.get("Sale_Month") in month_set]
+        book_author_rows: list[dict[str, Any]] = fetch_json(
+            client, "/summary/book_author", params=summary_params
+        )
+        author_rows: list[dict[str, Any]] = fetch_json(
+            client, "/summary/author", params=summary_params
+        )
         mom_rows: list[dict[str, Any]] = fetch_json(
             client, "/summary/monthly_growth_rate"
         )
@@ -131,6 +138,23 @@ def fetch_snapshot_data(
     }
 
 
+def aggregate_period_rows(
+    rows: list[dict[str, Any]], key_fields: list[str]
+) -> list[dict[str, Any]]:
+    """Merge per-month summary rows into one row per key, summing quantity and revenue."""
+    merged: dict[tuple[Any, ...], dict[str, Any]] = {}
+    for r in rows:
+        key = tuple(r.get(f) for f in key_fields)
+        slot = merged.setdefault(
+            key,
+            {f: r.get(f) for f in key_fields}
+            | {"Total_Quantity_Sold": 0, "Total_Revenue_THB": 0.0},
+        )
+        slot["Total_Quantity_Sold"] += int(r.get("Total_Quantity_Sold") or 0)
+        slot["Total_Revenue_THB"] += float(r.get("Total_Revenue_THB") or 0.0)
+    return list(merged.values())
+
+
 def build_okf_report_from_data(data: dict[str, Any]) -> str:
     """Render an OKF type: report Markdown document from fetched snapshot data."""
     meta = data["metadata"]
@@ -144,12 +168,12 @@ def build_okf_report_from_data(data: dict[str, Any]) -> str:
     yoy = summaries["year_over_year"][0] if len(summaries["year_over_year"]) == 1 else {}
 
     month_books = sorted(
-        summaries["book_author"],
+        aggregate_period_rows(summaries["book_author"], ["Book_Title", "Author"]),
         key=lambda r: r.get("Total_Revenue_THB") or 0.0,
         reverse=True,
     )
     month_authors = sorted(
-        summaries["author"],
+        aggregate_period_rows(summaries["author"], ["Author"]),
         key=lambda r: r.get("Total_Revenue_THB") or 0.0,
         reverse=True,
     )
@@ -220,7 +244,7 @@ def build_okf_report_from_data(data: dict[str, Any]) -> str:
         f"| MoM Growth | {fmt_pct(mom.get('Growth_Rate_Percent'))} | Prev. month THB: {fmt_num(mom.get('Previous_Month_Revenue'))} |",
         f"| YoY Growth | {fmt_pct(yoy.get('YoY_Growth_Percent'))} | Prev. year THB: {fmt_num(yoy.get('Previous_Year_Revenue'))} |",
         "",
-        "## Performance by Book & Author",
+        "## Performance by Book",
         "| Book Title | Author | Units Sold | Revenue (THB) |",
         "| :--- | :--- | ---: | ---: |",
     ])

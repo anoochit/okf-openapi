@@ -6,7 +6,7 @@ year: 2026
 month: 10
 period: 2026-10
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:40Z
+generated_at: 2026-12-17T04:34:53Z
 ---
 
 # Monthly Sales Report — 2026-10
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:40Z
 | MoM Growth | +3.85% | Prev. month THB: 4,773.76 |
 | YoY Growth | -37.29% | Prev. year THB: 7,906.17 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | ปั้น AI Agent ด้วย Deep Agents | อนุชิต ชโลธร | 2 | 977.76 |

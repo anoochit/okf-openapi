@@ -6,7 +6,7 @@ year: 2023
 month: 5
 period: 2023-05
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:53:16Z
+generated_at: 2026-12-17T04:33:29Z
 ---
 
 # Monthly Sales Report — 2023-05
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:53:16Z
 | MoM Growth | +23.54% | Prev. month THB: 4,257.13 |
 | YoY Growth | N/A | Prev. year THB: N/A |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด Hasura | อนุชิต ชโลธร | 5 | 1,385.49 |

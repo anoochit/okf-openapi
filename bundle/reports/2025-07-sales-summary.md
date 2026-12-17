@@ -6,7 +6,7 @@ year: 2025
 month: 7
 period: 2025-07
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:05Z
+generated_at: 2026-12-17T04:34:18Z
 ---
 
 # Monthly Sales Report — 2025-07
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:05Z
 | MoM Growth | +17.64% | Prev. month THB: 8,179.78 |
 | YoY Growth | +595.31% | Prev. year THB: 1,383.96 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | เอไอเอเจนต์ ฉบับนักพัฒนา | อนุชิต ชโลธร | 7 | 2,592.21 |

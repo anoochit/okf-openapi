@@ -6,7 +6,7 @@ year: 2023
 month: 10
 period: 2023-10
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:53:26Z
+generated_at: 2026-12-17T04:33:38Z
 ---
 
 # Monthly Sales Report — 2023-10
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:53:26Z
 | MoM Growth | -45.24% | Prev. month THB: 3,631.02 |
 | YoY Growth | +55.23% | Prev. year THB: 1,280.77 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด GetX | อนุชิต ชโลธร | 3 | 805.78 |

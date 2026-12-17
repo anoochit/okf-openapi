@@ -6,7 +6,7 @@ year: 2022
 month: 11
 period: 2022-11
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:53:02Z
+generated_at: 2026-12-17T04:33:15Z
 ---
 
 # Monthly Sales Report — 2022-11
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:53:02Z
 | MoM Growth | +47.36% | Prev. month THB: 1,280.77 |
 | YoY Growth | N/A | Prev. year THB: N/A |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด Flutter | อนุชิต ชโลธร | 4 | 970.93 |

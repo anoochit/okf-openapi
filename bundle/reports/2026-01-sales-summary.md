@@ -6,7 +6,7 @@ year: 2026
 month: 1
 period: 2026-01
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:19Z
+generated_at: 2026-12-17T04:34:32Z
 ---
 
 # Monthly Sales Report — 2026-01
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:19Z
 | MoM Growth | +56.86% | Prev. month THB: 6,856.56 |
 | YoY Growth | +588.83% | Prev. year THB: 1,561.41 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | Git in Action : คู่มือปฏิบัติสำหรับนักพัฒนาและทีมนักพัฒนาซอฟต์แวร์ | อนุชิต ชโลธร | 10 | 1,177.84 |

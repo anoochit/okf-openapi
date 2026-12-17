@@ -6,7 +6,7 @@ year: 2026
 month: 9
 period: 2026-09
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:38Z
+generated_at: 2026-12-17T04:34:50Z
 ---
 
 # Monthly Sales Report — 2026-09
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:38Z
 | MoM Growth | -24.15% | Prev. month THB: 6,293.95 |
 | YoY Growth | -39.53% | Prev. year THB: 7,894.90 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | การจัดการความรู้ยุคปัญญาประดิษฐ์ | ลาเวนเดียร์ | 4 | 1,743.25 |

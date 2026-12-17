@@ -6,7 +6,7 @@ year: 2026
 month: 2
 period: 2026-02
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:21Z
+generated_at: 2026-12-17T04:34:34Z
 ---
 
 # Monthly Sales Report — 2026-02
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:21Z
 | MoM Growth | -30.29% | Prev. month THB: 10,755.54 |
 | YoY Growth | +277.86% | Prev. year THB: 1,984.17 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | Spec Driven Development : พัฒนาซอฟต์แวร์ให้เร็วกว่า ชัดเจนกว่า โดยใช้สเปกเป็นศูนย์กลาง | อนุชิต ชโลธร | 6 | 643.84 |

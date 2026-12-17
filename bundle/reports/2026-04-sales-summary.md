@@ -6,7 +6,7 @@ year: 2026
 month: 4
 period: 2026-04
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:26Z
+generated_at: 2026-12-17T04:34:39Z
 ---
 
 # Monthly Sales Report — 2026-04
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:26Z
 | MoM Growth | -39.51% | Prev. month THB: 15,451.56 |
 | YoY Growth | +217.98% | Prev. year THB: 2,939.32 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | เจาะลึกสถาปัตยกรรม Agent Skills สำหรับ PydanticAI | อนุชิต ชโลธร | 4 | 1,451.66 |

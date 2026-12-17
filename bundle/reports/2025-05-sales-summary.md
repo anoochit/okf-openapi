@@ -6,7 +6,7 @@ year: 2025
 month: 5
 period: 2025-05
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:01Z
+generated_at: 2026-12-17T04:34:13Z
 ---
 
 # Monthly Sales Report — 2025-05
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:01Z
 | MoM Growth | +42.17% | Prev. month THB: 2,939.32 |
 | YoY Growth | +33.94% | Prev. year THB: 3,120.00 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด Next.js: คู่มือสร้างเว็บแอปพลิเคชันสำหรับมือใหม่ | อนุชิต ชโลธร | 8 | 2,141.17 |

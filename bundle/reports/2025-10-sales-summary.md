@@ -6,7 +6,7 @@ year: 2025
 month: 10
 period: 2025-10
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:54:12Z
+generated_at: 2026-12-17T04:34:25Z
 ---
 
 # Monthly Sales Report — 2025-10
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:54:12Z
 | MoM Growth | +0.14% | Prev. month THB: 7,894.90 |
 | YoY Growth | +612.97% | Prev. year THB: 1,108.91 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | FastMCP ฉบับนักพัฒนา: เรียนรู้พื้นฐานสู่การใช้งานจริง | อนุชิต ชโลธร | 6 | 1,275.98 |

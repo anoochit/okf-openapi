@@ -6,7 +6,7 @@ year: 2024
 month: 3
 period: 2024-03
 source_api: Book and Sales Data API (0.1.0)
-generated_at: 2026-12-11T07:53:35Z
+generated_at: 2026-12-17T04:33:48Z
 ---
 
 # Monthly Sales Report — 2024-03
@@ -21,7 +21,7 @@ generated_at: 2026-12-11T07:53:35Z
 | MoM Growth | -46.29% | Prev. month THB: 2,713.63 |
 | YoY Growth | -51.51% | Prev. year THB: 3,005.71 |
 
-## Performance by Book & Author
+## Performance by Book
 | Book Title | Author | Units Sold | Revenue (THB) |
 | :--- | :--- | ---: | ---: |
 | สูตรลัด Serverpod | อนุชิต ชโลธร | 2 | 536.95 |

@@ -29,8 +29,8 @@ Pre-computed aggregations and trend endpoints exposed by the [Book and Sales Dat
 * **Year-over-Year (YoY) Growth:** `GET /summary/year_over_year` (`YearOverYearBase[]`) returns `Total_Quantity_Sold`, `Total_Revenue_THB`, `Previous_Year_Revenue`, and `YoY_Growth_Percent`.
 * **Average Order Value (AOV):** `GET /summary/average_order_value` (`AverageOrderValueBase`) returns `Total_Transactions`, `Total_Quantity_Sold`, `Total_Revenue_THB`, `Avg_Revenue_Per_Transaction`, and `Avg_Quantity_Per_Transaction`.
 * **Book & Author Performance:**
-  * `GET /summary/book_author` (`BookSummaryBase[]`) — Monthly `Total_Quantity_Sold` and `Total_Revenue_THB` per `Book_Title` and `Author`.
-  * `GET /summary/author` (`AuthorSummaryBase[]`) — Monthly `Total_Quantity_Sold` and `Total_Revenue_THB` per `Author`.
+  * `GET /summary/book_author` (`BookSummaryBase[]`) — Monthly `Total_Quantity_Sold` and `Total_Revenue_THB` per `Book_Title` and `Author`; optional `year`/`month` filters plus `limit`/`offset` pagination.
+  * `GET /summary/author` (`AuthorSummaryBase[]`) — Monthly `Total_Quantity_Sold` and `Total_Revenue_THB` per `Author`; optional `year`/`month` filters plus `limit`/`offset` pagination.
   * `GET /summary/book_revenue_total` (`BookRevenueTotalBase[]`) — Lifetime cumulative revenue per book, descending.
   * `GET /summary/book_performance` (`BookPerformanceBase[]`) — Per-book `Transaction_Count` and `Avg_Revenue_Per_Transaction`.
   * `GET /summary/author_ranking` (`AuthorRankingBase[]`) — Ranked authors with `Rank`, `Book_Count`, and `Avg_Revenue_Per_Book`.
@@ -41,5 +41,5 @@ Pre-computed aggregations and trend endpoints exposed by the [Book and Sales Dat
 
 ## Agent Analysis Rules
 1. Use `GET /summary/monthly_growth_rate` and `GET /summary/year_over_year` for headline MoM and YoY comparisons instead of recalculating from raw `/sales` rows.
-2. Note that `GET /summary/book_author` and `GET /summary/author` return full series without `year`/`month` query parameters; filter them in memory by `Sale_Year` and `Sale_Month` when analyzing a single month.
+2. Scope `GET /summary/book_author` and `GET /summary/author` with the `year` and `month` query parameters (`month` only where a single month is needed; quarterly/annual scopes pass `year` and filter `Sale_Month` in memory). If `limit`/`offset` are used, page through until exhausted before ranking — an omitted `limit` returns all rows.
 3. For transaction-level breakdowns (e.g., FX rates, `Original_Price`, or top individual orders), query `GET /sales?year=YYYY&month=M` as documented in [Sales Transactions](../datasets/sales.md).

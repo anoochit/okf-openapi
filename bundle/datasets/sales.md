@@ -13,8 +13,10 @@ tags: [dataset, sales, transactions]
 Transaction records already joined with [Books Catalog](books.md) metadata via `LEFT JOIN`.
 
 ## Query Parameters
-* `year` (integer, optional): Pass an integer (e.g., `2026`) to scope analysis to a single year.
+* `year` (integer `1900-2100`, optional): Pass an integer (e.g., `2026`) to scope analysis to a single year.
 * `month` (integer `1-12`, optional): Pass an integer `1` through `12` alongside `year` to scope analysis to a single month.
+* `limit` (integer `1-10000`, optional): Max rows to return; omit for all rows.
+* `offset` (integer `>=0`, default `0`): Rows to skip. Page with `limit`/`offset` until a short page is returned before treating results as complete.
 
 ## Fields
 | Field | Type | Nullable | Analytical Role |
