@@ -4,9 +4,9 @@ In this tutorial, you will explore the `bundle/` knowledge bundle and generate y
 
 ## Prerequisites
 
-- Python 3.10+
-- `httpx` installed (`pip install httpx`)
+- Python 3.13+ with [uv](https://docs.astral.sh/uv/) — run `cd scripts && uv sync` (installs `fastmcp` + `httpx`); alternatively `pip install httpx` for the CLI alone
 - A running instance of the **Book and Sales Data API** (for example, at `http://localhost:8000`)
+- Optional: an MCP client for the `okf-wiki` curation server (see [How to Curate the Bundle with MCP](../how-to/curate-bundle-with-mcp.md))
 
 ## Step 1: Explore the OKF Bundle
 
@@ -32,8 +32,16 @@ Wrote OKF report to bundle\reports\2026-12-sales-summary.md
 ## Step 3: Inspect the Generated Report
 
 Open `bundle/reports/2026-12-sales-summary.md`. It contains:
-- YAML frontmatter (`type: report`, `year`, `month`, `period`, `generated_at`)
+- YAML frontmatter (`type: report`, `cadence`, `year`, `month`, `period`, `generated_at`)
 - Headline KPIs (Transactions, Units Sold, Revenue THB, AOV, MoM Growth, YoY Growth)
 - Performance tables by Book & Author and by Author
 - Breakdowns by Currency and Payment Method
 - Top 10 Transactions by THB Revenue
+
+## Step 4: Validate the Generator Logic
+
+```bash
+python scripts/test_aggregate_rows.py
+```
+
+Prints `aggregate_period_rows OK` when per-month summary rows merge correctly.

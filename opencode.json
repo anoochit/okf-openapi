@@ -1,9 +1,9 @@
-    {
-      "mcp": {
-        "okf-wiki": {
-          "type": "local",
-          "command": ["python", "scripts/mcp_server.py"],
-          "enabled": true
-        }
-      }
+{
+  "mcp": {
+    "okf-wiki": {
+      "type": "local",
+      "command": ["python", "scripts/mcp_server.py"],
+      "enabled": true
     }
+  }
+}

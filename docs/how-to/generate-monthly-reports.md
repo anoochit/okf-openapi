@@ -47,3 +47,13 @@ Use `--format json` (or `--format both`) to save raw API payloads and metadata a
 ```bash
 python scripts/generate_okf_report.py --base-url http://localhost:8000 --cadence annual --year 2026 --format json
 ```
+
+## Register New Reports in the Bundle Index
+
+Generated files are not listed automatically. Register them so agents can find them:
+
+```bash
+python scripts/mcp_server.py   # then call the sync_report_index tool
+```
+
+See [How to Curate the Bundle with MCP](curate-bundle-with-mcp.md).
